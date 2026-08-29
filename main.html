@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Driving Car</title>
+    <link rel="stylesheet" href="mystyle.css" />
+    <script src="main.js" type="text/javascript" defer></script>
+  </head>
+
+  <body>
+    <button class="without" id="without">Without CSS</button>
+    <div class="container">
+      <button type="button" id="start" class="btn">Start Low gear</button>
+      <button type="button" id="faster" class="btn">faster</button>
+      <button type="button" id="breaks" class="btn">breaks</button>
+
+      <div id="road" class="highway"></div>
+      <div id="cities" class="city"></div>
+      <div class="cars">
+        <img id="mycar" src="images/car.png" alt="" />
+      </div>
+      <div class="wheels">
+        <img id="wheelb" src="images/wheel.png" class="backwheel wls" />
+        <img id="wheelf" src="images/wheel.png" class="frontwheel wls" />
+      </div>
+    </div>
+    <script>
+      start.addEventListener('click', function () {
+        wheelb.style.animation = 'moving 1s linear infinite';
+        wheelf.style.animation = 'moving 1s linear infinite';
+        road.style.animation = 'highways 5s linear infinite';
+        cities.style.animation = 'cities 20s linear infinite';
+        mycar.style.animation = 'car 2s linear infinite';
+      });
+      faster.addEventListener('click', function () {
+        wheelb.style.animation = 'moving .5s linear infinite';
+        wheelf.style.animation = 'moving .5s linear infinite';
+        road.style.animation = 'highways 1s linear infinite';
+        cities.style.animation = 'cities 5s linear infinite';
+        mycar.style.animation = 'car 1s linear infinite';
+      });
+      breaks.addEventListener('click', function () {
+        road.style.animation = 'highways 5s linear infinite';
+        wheelb.style.animation = 'moving 10s linear infinite';
+        // cities.style.animation = "";
+        cities.style.animationPlayState = 'paused';
+        wheelf.style.animationPlayState = 'paused';
+        setTimeout(function () {
+          road.style.animationPlayState = 'paused';
+        }, 1000);
+        setTimeout(function () {
+          wheelb.style.animationPlayState = 'paused';
+        }, 500);
+        setTimeout(function () {
+          mycar.style.animationPlayState = 'paused';
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>
